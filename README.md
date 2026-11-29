@@ -4,7 +4,11 @@ A local Home Assistant adaptation of the supplied PX Account Manager Lovable pro
 
 **Public code does not share personal data.** Each installation starts empty and uses its own HA storage, HA administrator login and optional Plex token. See [Privacy and installation isolation](PRIVACY.md). All administrators on the same HA instance can access that instance's records.
 
-**Status: early release, version 0.1.5.** The package builds and its billing/Plex behavior is tested with fictional data. Initial live Home Assistant testing has confirmed panel loading and Plex member sync. Further billing and Plex management testing is in progress.
+**Status: early release, version 0.1.6.** The package builds and its billing/Plex behavior is tested with fictional data. Initial live Home Assistant testing has confirmed panel loading and Plex member sync. Further billing and Plex management testing is in progress.
+
+## Version 0.1.6: Mark paid over plain HTTP
+
+- Fixes "crypto.randomUUID is not a function" when marking an account paid while Home Assistant is opened over plain HTTP (for example a local IP in the companion app). The panel now falls back to its own ID generator.
 
 ## Version 0.1.5: addresses on your own domain
 

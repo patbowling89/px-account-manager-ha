@@ -17928,11 +17928,21 @@ function Ap(e, t = "USD") {
 		return `${(e / 100).toFixed(2)} ${t}`;
 	}
 }
+function pxNewRequestId() {
+	let e = globalThis.crypto;
+	if (e && typeof e.randomUUID == "function") return e.randomUUID();
+	let t = new Uint8Array(16);
+	if (e && typeof e.getRandomValues == "function") e.getRandomValues(t);
+	else for (let n = 0; n < 16; n++) t[n] = Math.floor(Math.random() * 256);
+	t[6] = t[6] & 15 | 64, t[8] = t[8] & 63 | 128;
+	let n = Array.from(t, (e) => e.toString(16).padStart(2, "0")).join("");
+	return `${n.slice(0, 8)}-${n.slice(8, 12)}-${n.slice(12, 16)}-${n.slice(16, 20)}-${n.slice(20)}`;
+}
 async function jp(e) {
 	if (!(await Pp()).find((t) => t.id === e.accountId)) throw Error("Account not found");
 	await Gt("record_payment", {
 		...e,
-		requestId: crypto.randomUUID()
+		requestId: pxNewRequestId()
 	});
 }
 async function Mp(e) {
